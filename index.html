@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2b0b1e">
+<title>System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:'Courier New',monospace;overflow:hidden}
+.bg-blur{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 50% 50%,#3d1831 0%,#110511 100%);transition:.5s}.bg-blur.dark{background:#000}
+#romantic-screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:30;padding:20px;text-align:center}
+.locker-title{font-family:'Playfair Display',serif;font-size:22px;text-shadow:0 0 10px rgba(255,200,220,.8),0 0 20px rgba(255,100,150,.5);margin-bottom:15px}
+.locker-subtitle{font-family:'Caveat',cursive;font-size:26px;color:#ffb3c6;text-shadow:0 0 10px rgba(255,100,150,.6);margin-bottom:40px}
+.input-wrapper{width:100%;max-width:300px;margin-bottom:20px}
+#wordInput,#winInput{width:100%;padding:18px 20px;background:rgba(255,182,193,.15);border:2px solid rgba(255,182,193,.4);border-radius:30px;color:#fff;font-size:18px;text-align:center;outline:none;font-family:'Courier New',monospace;text-transform:lowercase;transition:.3s}
+#wordInput:focus{border-color:#ff6b9d;box-shadow:0 0 20px rgba(255,107,157,.5)}
+.shake{animation:shake .4s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#openBtn{width:100%;max-width:300px;padding:18px;background:linear-gradient(90deg,#ff8fa3,#ff4d6d);border:none;border-radius:30px;color:#fff;font-size:18px;font-weight:bold;box-shadow:0 0 20px rgba(255,77,109,.6);cursor:pointer}
+.error-text{color:#ff4d6d;font-family:'Caveat',cursive;font-size:20px;margin-top:15px;height:25px;opacity:0;transition:.3s}.error-text.show{opacity:1}
+#envelope-screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:35}
+.env-text{font-family:'Caveat',cursive;font-size:32px;text-shadow:0 0 15px rgba(255,182,193,.8);margin-bottom:40px;position:absolute;top:25%;animation:pt 2s infinite}
+@keyframes pt{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.05);opacity:1}}
+.glow-envelope{position:relative;width:220px;height:150px;background:#ffe4d6;border-radius:8px;box-shadow:0 0 60px 20px rgba(255,180,180,.6),inset 0 0 20px rgba(255,255,255,.8);cursor:pointer;transition:height .6s,transform .4s;transform-origin:center}
+.wax-seal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;background:#e63946;border-radius:50%;box-shadow:0 0 15px rgba(230,57,70,.8);z-index:10;transition:opacity .3s}
+.fold-line{position:absolute;top:50%;left:0;width:100%;height:2px;background:rgba(255,180,180,.5);opacity:0;transition:.5s}
+.glow-envelope.opened{height:350px;transform:translateY(-50px)}.glow-envelope.opened .wax-seal{opacity:0}.glow-envelope.opened .fold-line{opacity:1;top:30%}
+#boot-screen{position:fixed;inset:0;display:none;flex-direction:column;padding:20px;z-index:38;background:#000;transition:opacity .5s}
+.term-text{color:#ff0000;font-size:11px;line-height:1.4;white-space:pre-wrap;text-shadow:0 0 2px red}
+.center-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1s}
+.eye{width:60px;height:30px;margin-bottom:15px}.eye path{fill:none;stroke:#fff;stroke-width:2}.eye circle{fill:#fff}
+.noticed-text{color:#fff;font-size:18px;letter-spacing:2px;text-transform:uppercase}
+#bsod{position:fixed;inset:0;display:none;flex-direction:column;z-index:20;background:#0000AA;color:#fff;padding:20px}
+.bsod-header{background:#fff;color:#0000AA;display:inline-block;padding:2px 10px;font-weight:bold;margin-bottom:20px;margin-left:10%}
+.bsod-text{font-size:14px;line-height:1.4;margin-bottom:20px;padding:0 10%;white-space:pre-wrap}
+.windows-dialog{background:#C0C0C0;border:2px solid #fff;border-right-color:#808080;border-bottom-color:#808080;width:90%;max-width:400px;margin:0 auto;position:relative;box-shadow:2px 2px 10px rgba(0,0,0,.5)}
+.win-title{background:#000080;color:#fff;padding:3px 5px;font-size:12px;font-weight:bold;display:flex;justify-content:space-between}
+.win-title-btns span{display:inline-block;width:16px;height:14px;background:#C0C0C0;color:#000;text-align:center;line-height:12px;font-size:10px;border:1px solid #fff;border-right-color:#808080;border-bottom-color:#808080;margin-left:2px}
+.win-content{padding:15px;color:#000;font-family:'Tahoma',sans-serif;font-size:13px}
+.win-input-wrapper{display:flex;align-items:center;margin-bottom:15px}
+#winInput{flex:1;padding:4px;border:2px inset #fff;background:#fff;color:#000;border-radius:0;text-align:left}
+.win-buttons{display:flex;justify-content:flex-end;gap:10px}
+.win-btn{padding:4px 20px;background:#C0C0C0;border:2px solid #fff;border-right-color:#808080;border-bottom-color:#808080;color:#000;font-size:12px;cursor:pointer}
+#virus-popup{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:#ff0000;border:2px solid #fff;width:80%;max-width:300px;z-index:25;box-shadow:5px 5px 20px rgba(0,0,0,.8);transition:transform .2s}
+#virus-popup.show{transform:translate(-50%,-50%) scale(1)}
+.virus-title{background:#800000;color:#fff;padding:3px 5px;font-size:12px;font-weight:bold;display:flex;justify-content:space-between}
+.virus-content{padding:20px;color:#fff;font-family:'Tahoma',sans-serif;font-size:14px;text-align:center;font-weight:bold}
+#content{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;z-index:50;background:#000}
+.success-icon{font-size:60px;color:#00ff00;text-shadow:0 0 20px rgba(0,255,0,.5);margin-bottom:20px}
+.success-text{color:#00ff00;font-size:24px;font-weight:bold;letter-spacing:5px;text-shadow:0 0 15px rgba(0,255,0,.8);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.8}50%{opacity:1;text-shadow:0 0 25px rgba(0,255,0,1)}}
+#exit-btn{margin-top:40px;padding:15px 40px;background:#00ff00;color:#000;border:none;font-size:18px;font-weight:bold;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<audio id="bg-music" loop><source src="music.mp3" type="audio/mpeg"></audio>
+<div class="bg-blur" id="bg-blur"></div>
+
+<div id="romantic-screen">
+  <div class="locker-title">Эта эмоция закрыта словом</div>
+  <div class="locker-subtitle">где мы познакомились?</div>
+  <div class="input-wrapper"><input type="text" id="wordInput" placeholder="СЛОВО" autocomplete="off"></div>
+  <button id="openBtn">Открыть</button>
+  <div class="error-text" id="errText">Неверное слово...</div>
+</div>
+
+<div id="envelope-screen">
+  <div class="env-text">Тебе письмо</div>
+  <div class="glow-envelope" id="envelope"><div class="fold-line"></div><div class="wax-seal"></div></div>
+</div>
+
+<div id="boot-screen">
+  <div class="term-text" id="terminal"></div>
+  <div class="center-content" id="center-boot">
+    <svg class="eye" viewBox="0 0 100 50"><path d="M 10 25 Q 50 0 90 25 Q 50 50 10 25 Z"></path><circle cx="50" cy="25" r="10"></circle></svg>
+    <div class="noticed-text">ВАС ЗАМЕТИЛИ</div>
+  </div>
+</div>
+
+<div id="bsod">
+  <div class="bsod-header">Windows</div>
+  <div class="bsod-text">Обнаружена критическая ошибка. Система заблокирована для предотвращения утечки данных. Код ошибки: 0x000000DEADLOCK. Для восстановления доступа необходимо ввести секретный пароль.</div>
+  <div class="windows-dialog" id="main-dialog">
+    <div class="win-title"><span>Ввод был заблокирован</span><div class="win-title-btns"><span>_</span><span>□</span><span>X</span></div></div>
+    <div class="win-content">
+      <p>Введите пароль для разблокировки системы:</p>
+      <div class="win-input-wrapper"><label>Пароль:</label><input type="text" id="winInput" autocomplete="off"></div>
+      <div class="win-buttons"><button class="win-btn" id="btnCancel">Отмена</button><button class="win-btn" id="btnOk">ОК</button></div>
+    </div>
+  </div>
+  <div id="virus-popup">
+    <div class="virus-title"><span>ВНИМАНИЕ! УГРОЗА!</span><div class="win-title-btns"><span style="background:#800000;color:#fff;border:none;">X</span></div></div>
+    <div class="virus-content">ЗАРАЖЕНИЕ! ПОПЫТКА ПОДБОРА ЗАФИКСИРОВАНА.</div>
+  </div>
+</div>
+
+<div id="content">
+  <div class="success-icon">🔓</div>
+  <div class="success-text">ДОСТУП РАЗРЕШЕН</div>
+  <button id="exit-btn">ВЫЙТИ</button>
+</div>
+
+<script>
+const SECRET_WORD="роблокс",SECRET_PASS="13371";let isUnlocked=!1,audioCtx,ambientOsc;const bgMusic=document.getElementById("bg-music");bgMusic.volume=.6;
+function startAmbientMusic(){if(audioCtx||(audioCtx=new(window.AudioContext||window.webkitAudioContext)()),"suspended"===audioCtx.state&&audioCtx.resume(),!ambientOsc){ambientOsc=audioCtx.createOscillator();const e=audioCtx.createOscillator(),t=audioCtx.createGain();ambientOsc.type="sine",ambientOsc.frequency.value=55,e.type="sawtooth",e.frequency.value=55.5,t.gain.setValueAtTime(0,audioCtx.currentTime),t.gain.linearRampToValueAtTime(.05,audioCtx.currentTime+2),ambientOsc.connect(t),e.connect(t),t.connect(audioCtx.destination),ambientOsc.start(),e.start()}}
+function stopAmbientMusic(){ambientOsc&&(ambientOsc.stop(),ambientOsc.disconnect(),ambientOsc=null)}
+function playTone(e,t,n,o=.1){if(audioCtx){const a=audioCtx.createOscillator(),c=audioCtx.createGain();a.type=t,a.frequency.setValueAtTime(e,audioCtx.currentTime),c.gain.setValueAtTime(o,audioCtx.currentTime),c.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+n),a.connect(c),c.connect(audioCtx.destination),a.start(),a.stop(audioCtx.currentTime+n)}}
+function soundError(){playTone(150,"sawtooth",.3,.2),navigator.vibrate&&navigator.vibrate([100,50,100])}
+function soundSuccess(){playTone(440,"sine",.1,.1),setTimeout((()=>playTone(554,"sine",.1,.1)),100),setTimeout((()=>playTone(659,"sine",.3,.1)),200)}
+function soundJumpScare(){if(audioCtx){const e=audioCtx.createOscillator(),t=audioCtx.createGain();e.type="square",e.frequency.setValueAtTime(100,audioCtx.currentTime),e.frequency.exponentialRampToValueAtTime(30,audioCtx.currentTime+.5),t.gain.setValueAtTime(.3,audioCtx.currentTime),t.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.5),e.connect(t),t.connect(audioCtx.destination),e.start(),e.stop(audioCtx.currentTime+.5)}}
+document.addEventListener("contextmenu",(e=>e.preventDefault())),document.addEventListener("keydown",(function(e){("F12"===e.key||e.ctrlKey&&e.shiftKey&&("I"===e.key||"C"===e.key||"J"===e.key)||e.ctrlKey&&"U"===e.key)&&e.preventDefault()}));
+for(let e=0;e<100;e++)history.pushState(null,null,location.href);
+window.onpopstate=function(){isUnlocked||(history.go(1),lockApp())};
+const romanticScreen=document.getElementById("romantic-screen"),wordInput=document.getElementById("wordInput"),openBtn=document.getElementById("openBtn"),errText=document.getElementById("errText"),envelopeScreen=document.getElementById("envelope-screen"),envelope=document.getElementById("envelope"),bootScreen=document.getElementById("boot-screen"),terminalEl=document.getElementById("terminal"),centerBoot=document.getElementById("center-boot"),bsod=document.getElementById("bsod"),winInput=document.getElementById("winInput"),btnOk=document.getElementById("btnOk"),btnCancel=document.getElementById("btnCancel"),virusPopup=document.getElementById("virus-popup"),content=document.getElementById("content"),bgBlur=document.getElementById("bg-blur");
+openBtn.onclick=()=>{wordInput.value.trim().toLowerCase()===SECRET_WORD?(soundSuccess(),bgMusic.play().catch((e=>console.log(e))),wordInput.blur(),romanticScreen.style.display="none",envelopeScreen.style.display="flex"):(soundError(),errText.classList.add("show"),romanticScreen.classList.add("shake"),navigator.vibrate&&navigator.vibrate(200),setTimeout((()=>{romanticScreen.classList.remove("shake"),wordInput.value=""}),500))},wordInput.addEventListener("keypress",(function(e){"Enter"===e.key&&(e.preventDefault(),openBtn.click())}));
+envelope.onclick=()=>{envelope.classList.add("opened"),playTone(600,"sine",.2,.1),setTimeout((()=>{soundJumpScare(),navigator.vibrate&&navigator.vibrate([100,100,300]),setTimeout((()=>{envelopeScreen.style.display="none",bgBlur.classList.add("dark"),bootScreen.style.display="flex",terminalEl.innerHTML="",centerBoot.style.opacity="0",currentLine=0,typeBoot()}),300)}),600)};
+const bootLines=["Booting Windows ...","Boot error: 0x03527737","Boot error: 0x0266712","Boot error: 0x02897593","Boot error: 0x01447812","Boot error: 0x0150974","Boot error: 0x01873700","Boot error: 0x0700882","Boot error: 0x03803618","Memory section at address 0x0424* is locked!","Service UXCryptor started.","* windows blocked!"];
+let currentLine=0;
+function typeBoot(){currentLine<bootLines.length?(terminalEl.innerHTML+=bootLines[currentLine]+"<br>",currentLine++,setTimeout(typeBoot,Math.random()*100+20)):setTimeout((()=>{centerBoot.style.opacity="1",setTimeout((()=>{bootScreen.style.opacity="0",setTimeout((()=>{bootScreen.style.display="none",bsod.style.display="flex",winInput.focus(),startAmbientMusic()}),500)}),1500)}),500)}
+function checkFinalPassword(){winInput.value.trim()===SECRET_PASS?(soundSuccess(),winInput.blur(),stopAmbientMusic(),bgMusic.pause(),bsod.style.display="none",content.style.display="flex",isUnlocked=!0,history.go(-99)):(soundError(),navigator.vibrate&&navigator.vibrate([100,50,100]),virusPopup.classList.add("show"),setTimeout((()=>{virusPopup.classList.remove("show"),winInput.value=""}),2000))}
+btnOk.onclick=checkFinalPassword,winInput.addEventListener("keypress",(function(e){"Enter"===e.key&&(e.preventDefault(),checkFinalPassword())})),btnCancel.onclick=()=>{soundError(),document.getElementById("main-dialog").style.transform="translateX(10px)",setTimeout((()=>{document.getElementById("main-dialog").style.transform="translateX(-10px)"}),100),setTimeout((()=>{document.getElementById("main-dialog").style.transform="translateX(0)"}),200)},document.getElementById("exit-btn").onclick=()=>{bgMusic.pause(),window.close(),window.location.href="https://www.google.com"};
+function lockApp(){isUnlocked=!1,content.style.display="none",bsod.style.display="none",bootScreen.style.display="none",envelopeScreen.style.display="none",romanticScreen.style.display="flex",envelope.classList.remove("opened"),virusPopup.classList.remove("show"),wordInput.value="",winInput.value="",bgBlur.classList.remove("dark"),errText.classList.remove("show"),terminalEl.innerHTML="",centerBoot.style.opacity="0",currentLine=0,stopAmbientMusic(),bgMusic.pause(),bgMusic.currentTime=0}
+setTimeout((()=>{wordInput.focus()}),300);
+</script>
+</body>
+</html>
